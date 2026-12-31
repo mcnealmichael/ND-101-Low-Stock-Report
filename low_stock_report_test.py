@@ -25,7 +25,7 @@ def test_empty_list_coming_in():
 
     assert result == []
 
-# This test should return orders that are exactly at reorder point
+# This test should return products that are exactly at reorder point
 def test_products_at_reorder_point():
     # products
     products = [
@@ -40,7 +40,7 @@ def test_products_at_reorder_point():
     # Assert
     assert result[0] == products[0]
 
-# this test should return an order with a reorder point at 0 with no errors 
+# this test should return a product with a reorder point at 0 with no errors 
 def test_products_with_a_zero_reorder_point():
     products = [Product("Apples", 0, 0)]
     

@@ -3,10 +3,16 @@ import csv
 
 # This method will be used to print a report to the user to view products that are at or below 
 # the reorder point.  The products are ordered by priority, and the priority is figured
-# by a percentage that is figured by taking the curront quantity and dividing it by the reorder
+# by a percentage that is figured by taking the current quantity and dividing it by the reorder
 # point.  The products are order from lowest percentage to the highest.
 
 # Helper function
+# The get priority gets the percentage risk of going out of stock on the product.  The lower the percentage,
+# the higher the risk is of going out of stock.  For example, Apples with 1 item in stock and a reorder point
+# of 10 has a percentage of 10% and Oranges also with 1 item in stock and a reorder point of 20 has a percentage
+# of 5% so Oranges has a higher out of stock risk and should be above Apples.  If the percentages tie, 
+# for example Oranges has 2 items in stock and a percentage of 10%, since Oranges has a higher reorder point the
+# Oranges would be placed ahead of Apples
 def get_priority(product):
     priority = 0 if product.quantity == 0 else product.quantity / product.reorder_point
     return (priority, -product.reorder_point)
